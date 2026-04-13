@@ -1,0 +1,42 @@
+<idea-plugin>
+    <id>com.coderelay</id>
+    <name>Code Relay</name>
+    <vendor email="dev@coderelay.local">Code Relay</vendor>
+
+    <description><![CDATA[
+        Send code references and comments from the editor directly to a terminal running an AI assistant.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <actions>
+        <action id="CodeRelay.CopySelection"
+                class="com.coderelay.CopySelectionAction"
+                icon="com.coderelay.CodeRelayIcons.Send"
+                text="Send Selection"
+                description="Send file path and line numbers to terminal">
+            <add-to-group group-id="Floating.CodeToolbar" anchor="last"/>
+        </action>
+        <action id="CodeRelay.CommentAndCopy"
+                class="com.coderelay.CommentAndCopyAction"
+                icon="com.coderelay.CodeRelayIcons.CommentSend"
+                text="Comment and Send"
+                description="Send file path, line numbers, and a comment to terminal">
+            <add-to-group group-id="Floating.CodeToolbar" anchor="last"/>
+        </action>
+        <action id="CodeRelay.SendFile"
+                class="com.coderelay.SendFileAction"
+                icon="com.coderelay.CodeRelayIcons.Send"
+                text="Send File"
+                description="Send file path to terminal">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+        <action id="CodeRelay.CommentAndSendFile"
+                class="com.coderelay.CommentAndSendFileAction"
+                icon="com.coderelay.CodeRelayIcons.CommentSend"
+                text="Comment and Send File"
+                description="Send file path with a comment to terminal">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
